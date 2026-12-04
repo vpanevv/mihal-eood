@@ -1,13 +1,10 @@
 import { usePageMeta } from './utils/usePageMeta'
-import { Link } from 'react-router-dom'
 import Hero from './sections/Hero'
 import Showcase from './sections/Showcase'
 import SectionHeading from './components/SectionHeading'
-import ServicesSection from './components/ServicesSection'
 import GalleryStrip from './components/GalleryStrip'
 import InquiryForm from './components/InquiryForm'
 import Faq from './components/Faq'
-import { ArrowIcon } from './components/Icons'
 
 export default function App() {
   // Each route owns the title, otherwise it keeps whatever the last page set.
@@ -19,19 +16,6 @@ export default function App() {
 
       {/* Пътят на дървото: the wood's way from the yard to the site, a photo and a line of copy per step. */}
       <Showcase />
-
-      <section aria-labelledby="services-heading" className="border-t border-timber-bark/8 bg-timber-paper py-14 md:py-24">
-        <h2 id="services-heading" className="sr-only">
-          Услуги
-        </h2>
-        <ServicesSection />
-        <div className="mx-auto mt-10 max-w-[1200px] px-5 md:mt-14 md:px-8">
-          <Link to="/delivery" className="btn btn-outline">
-            Услуги и доставка
-            <ArrowIcon className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
 
       <section aria-labelledby="gallery-heading" className="bg-timber-ground/70 py-14 md:py-24">
         <div className="mx-auto mb-8 max-w-[1200px] px-5 md:mb-12 md:px-8">
