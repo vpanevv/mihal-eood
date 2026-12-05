@@ -56,7 +56,9 @@ export default function InquiryForm() {
   const fromList = listed.length === 1 && listed[0] ? listed[0] : ''
   const preselected = PRODUCTS.some((p) => p.id === params.get('material')) ? params.get('material')! : fromList
 
-  const [values, setValues] = useState<Fields>({ ...EMPTY, material: preselected })
+  // „Изберете вашия път“ on the home page sends its route along; it opens the message.
+  const fromRoute = params.get('route') ?? ''
+  const [values, setValues] = useState<Fields>({ ...EMPTY, material: preselected, message: fromRoute })
   const [errors, setErrors] = useState<Errors>({})
   const [submitted, setSubmitted] = useState(false)
   const [sent, setSent] = useState(false)
@@ -334,6 +336,12 @@ export default function InquiryForm() {
           placeholder="напр. греди 10×10×400 см, 12 м³, доставка до Банско"
           className={`field resize-y ${borderFor('message')}`}
         />
+        {fromRoute && values.message.startsWith('Моят път:') && (
+          <p className="mt-2 flex items-start gap-2 rounded-xl bg-timber-gold/12 px-3 py-2.5 font-sans text-[0.8rem] leading-snug text-timber-bark/80">
+            <span aria-hidden="true" className="font-semibold text-timber-ember">✓</span>
+            Пътят е попълнен от „Изберете вашия път“ — допишете размерите и количеството.
+          </p>
+        )}
         {errors.message && (
           <p id="message-error" className="mt-2 font-sans text-[0.8rem] text-red-700">
             {errors.message}

@@ -1,6 +1,7 @@
 import { usePageMeta } from './utils/usePageMeta'
 import Hero from './sections/Hero'
 import Showcase from './sections/Showcase'
+import RouteBuilder from './components/RouteBuilder'
 import SectionHeading from './components/SectionHeading'
 import GalleryStrip from './components/GalleryStrip'
 import InquiryForm from './components/InquiryForm'
@@ -16,6 +17,9 @@ export default function App() {
 
       {/* Пътят на дървото: the wood's way from the yard to the site, a photo and a line of copy per step. */}
       <Showcase />
+
+      {/* Изберете вашия път: the visitor's own route, from the yard to their site. */}
+      <RouteBuilder />
 
       <section aria-labelledby="gallery-heading" className="bg-timber-ground/70 py-14 md:py-24">
         <div className="mx-auto mb-8 max-w-[1200px] px-5 md:mb-12 md:px-8">
